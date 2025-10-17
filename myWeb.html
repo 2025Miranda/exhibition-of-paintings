@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>田园风光画展</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #8bc34a;
+            --secondary: #ffcc80;
+            --accent: #ff9800;
+            --light: #f9f7f0;
+            --dark: #5d4037;
+            --text: #4e342e;
+            --gold-light: #f7e8c8;  /* 新增浅金色变量 */
+            --gold-medium: #e6d2a8; /* 新增中等金色变量 */
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            /* 改为浅金色渐变背景 */
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-medium));
+            color: var(--dark); /* 文字颜色改为深色以增强可读性 */
+            text-align: center;
+            padding: 2rem 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid var(--gold-medium); /* 添加底部边框增强质感 */
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%235d4037' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.2; /* 调整背景图案透明度 */
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8); /* 调整文字阴影 */
+            color: var(--dark);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--dark);
+        }
+
+        /* 其余CSS样式保持不变 */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .artwork {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .artwork:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .artwork-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .artwork-info {
+            padding: 1rem;
+        }
+
+        .artwork-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .artwork-artist {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 0.5rem;
+        }
+
+        .artwork-likes {
+            display: flex;
+            align-items: center;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .like-btn {
+            background: none;
+            border: none;
+            color: #ccc;
+            cursor: pointer;
+            margin-right: 0.3rem;
+            font-size: 1.1rem;
+            transition: color 0.2s;
+        }
+
+        .like-btn:hover, .like-btn.active {
+            color: var(--accent);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .page-btn {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 0.5rem 1rem;
+            margin: 0 0.3rem;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .page-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .page-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .modal-info {
+            padding: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .modal-artist {
+            font-size: 1.1rem;
+            color: #777;
+            margin-bottom: 1rem;
+        }
+
+        .modal-description {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .modal-likes {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .modal-close:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .modal-nav:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-prev {
+            left: 20px;
+        }
+
+        .modal-next {
+            right: 20px;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.2s;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 1rem;
+            }
+            
+            .artwork-img {
+                height: 140px;
+            }
+            
+            .modal-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            
+            .modal-prev {
+                left: 10px;
+            }
+            
+            .modal-next {
+                right: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .artwork-img {
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HTML结构保持不变 -->
+    <header>
+        <h1>田园风光画展</h1>
+        <p class="subtitle">探索自然之美，感受田园诗意。这里汇集了多位艺术家的田园主题作品，带您领略乡村的宁静与美好。</p>
+    </header>
+
+    <div class="container">
+        <div class="gallery" id="gallery">
+            <!-- 画作将通过JavaScript动态生成 -->
+        </div>
+
+        <div class="pagination" id="pagination">
+            <!-- 分页按钮将通过JavaScript动态生成 -->
+        </div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <button class="modal-nav modal-prev" id="modalPrev">&lt;</button>
+            <button class="modal-nav modal-next" id="modalNext">&gt;</button>
+            <img class="modal-img" id="modalImg" src="" alt="">
+            <div class="modal-info">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <p class="modal-artist" id="modalArtist"></p>
+                <p class="modal-description" id="modalDescription"></p>
+                <div class="modal-likes">
+                    <button class="like-btn" id="modalLikeBtn"><i class="far fa-heart"></i></button>
+                    <span id="modalLikesCount">0</span> 人喜欢
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h3>田园风光画展</h3>
+            <p>感受自然之美，体验艺术之趣</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-weixin"></i></a>
+                <a href="#"><i class="fab fa-weibo"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-pinterest"></i></a>
+            </div>
+            <p>&copy; 2023 田园风光画展 | 所有作品版权归原作者所有</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript代码保持不变 -->
+    <script>
+        // 画作数据
+        const artworks = [
+            {
+                id: 1,
+                title: "春日田园",
+                artist: "李明",
+                image: "https://picsum.photos/800/600?random=1",
+                description: "这幅画描绘了春日田园的生机勃勃，绿意盎然的田野与远处的农舍相映成趣，展现了乡村生活的宁静与美好。",
+                likes: 42,
+                liked: false
+            },
+            {
+                id: 2,
+                title: "麦田日落",
+                artist: "王芳",
+                image: "https://picsum.photos/800/600?random=2",
+                description: "金黄的麦田在夕阳的映照下熠熠生辉，远处的风车缓缓转动，构成了一幅美丽的田园风光画。",
+                likes: 38,
+                liked: false
+            },
+            {
+                id: 3,
+                title: "乡村小径",
+                artist: "张伟",
+                image: "https://picsum.photos/800/600?random=3",
+                description: "一条蜿蜒的乡村小径穿过田野，两旁是茂密的树木和野花，引领观者走进宁静的田园世界。",
+                likes: 29,
+                liked: false
+            },
+            {
+                id: 4,
+                title: "牧场晨曦",
+                artist: "刘婷",
+                image: "https://picsum.photos/800/600?random=4",
+                description: "清晨的牧场笼罩在薄雾中，牛羊悠闲地吃着草，远处的山峦若隐若现，充满了宁静与祥和。",
+                likes: 35,
+                liked: false
+            },
+            {
+                id: 5,
+                title: "秋收时节",
+                artist: "陈强",
+                image: "https://picsum.photos/800/600?random=5",
+                description: "丰收的季节，金黄的稻田里农民们忙碌着，展现了劳动的美好与丰收的喜悦。",
+                likes: 47,
+                liked: false
+            },
+            {
+                id: 6,
+                title: "溪边小屋",
+                artist: "杨静",
+                image: "https://picsum.photos/800/600?random=6",
+                description: "一座古朴的小屋坐落在溪边，周围是郁郁葱葱的树木和花草，宛如世外桃源。",
+                likes: 31,
+                liked: false
+            },
+            {
+                id: 7,
+                title: "山间梯田",
+                artist: "赵磊",
+                image: "https://picsum.photos/800/600?random=7",
+                description: "层层叠叠的梯田沿着山势蜿蜒而上，在阳光的照射下呈现出不同的色彩，壮观而美丽。",
+                likes: 44,
+                liked: false
+            },
+            {
+                id: 8,
+                title: "田园牧歌",
+                artist: "周梅",
+                image: "https://picsum.photos/800/600?random=8",
+                description: "牧童骑着牛在田野间漫步，远处是连绵的群山和飘渺的云雾，宛如一首田园诗。",
+                likes: 39,
+                liked: false
+            }
+        ];
+
+        // 分页设置
+        const itemsPerPage = 8;
+        let currentPage = 1;
+        let currentArtworkIndex = 0;
+
+        // DOM 元素
+        const modal = document.getElementById('modal');
+        const modalImg = document.getElementById('modalImg');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalArtist = document.getElementById('modalArtist');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalLikesCount = document.getElementById('modalLikesCount');
+        const modalLikeBtn = document.getElementById('modalLikeBtn');
+        const modalClose = document.getElementById('modalClose');
+        const modalPrev = document.getElementById('modalPrev');
+        const modalNext = document.getElementById('modalNext');
+
+        // 初始化画廊
+        function initGallery() {
+            renderGallery();
+            renderPagination();
+            initEventListeners();
+        }
+
+        // 初始化事件监听器
+        function initEventListeners() {
+            // 模态框关闭
+            modalClose.addEventListener('click', closeModal);
+            
+            // 左右切换
+            modalPrev.addEventListener('click', showPrevArtwork);
+            modalNext.addEventListener('click', showNextArtwork);
+            
+            // 模态框点赞
+            modalLikeBtn.addEventListener('click', function() {
+                toggleLike(artworks[currentArtworkIndex].id, this);
+            });
+
+            // 点击模态框背景关闭
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+
+            // 键盘导航
+            document.addEventListener('keydown', function(e) {
+                if (modal.style.display === 'flex') {
+                    if (e.key === 'Escape') {
+                        closeModal();
+                    } else if (e.key === 'ArrowLeft') {
+                        showPrevArtwork();
+                    } else if (e.key === 'ArrowRight') {
+                        showNextArtwork();
+                    }
+                }
+            });
+        }
+
+        // 渲染画廊
+        function renderGallery() {
+            const gallery = document.getElementById('gallery');
+            gallery.innerHTML = '';
+
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const currentArtworks = artworks.slice(startIndex, endIndex);
+
+            currentArtworks.forEach(artwork => {
+                const artworkElement = document.createElement('div');
+                artworkElement.className = 'artwork';
+                artworkElement.innerHTML = `
+                    <img class="artwork-img" src="${artwork.image}" alt="${artwork.title}">
+                    <div class="artwork-info">
+                        <h3 class="artwork-title">${artwork.title}</h3>
+                        <p class="artwork-artist">${artwork.artist}</p>
+                        <div class="artwork-likes">
+                            <button class="like-btn ${artwork.liked ? 'active' : ''}" data-id="${artwork.id}">
+                                <i class="${artwork.liked ? 'fas' : 'far'} fa-heart"></i>
+                            </button>
+                            <span>${artwork.likes}</span>
+                        </div>
+                    </div>
+                `;
+                gallery.appendChild(artworkElement);
+
+                // 添加点击事件
+                artworkElement.addEventListener('click', () => openModal(artwork.id));
+                
+                // 添加点赞事件
+                const likeBtn = artworkElement.querySelector('.like-btn');
+                likeBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleLike(artwork.id, likeBtn);
+                });
+            });
+        }
+
+        // 渲染分页
+        function renderPagination() {
+            const pagination = document.getElementById('pagination');
+            pagination.innerHTML = '';
+
+            const totalPages = Math.ceil(artworks.length / itemsPerPage);
+
+            for (let i = 1; i <= totalPages; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+                pageBtn.textContent = i;
+                pageBtn.addEventListener('click', () => {
+                    currentPage = i;
+                    renderGallery();
+                    renderPagination();
+                });
+                pagination.appendChild(pageBtn);
+            }
+        }
+
+        // 打开模态框
+        function openModal(artworkId) {
+            const artworkIndex = artworks.findIndex(a => a.id === artworkId);
+            
+            if (artworkIndex === -1) return;
+            
+            currentArtworkIndex = artworkIndex;
+            const artwork = artworks[artworkIndex];
+
+            // 更新模态框内容
+            modalImg.src = artwork.image;
+            modalTitle.textContent = artwork.title;
+            modalArtist.textContent = `作者: ${artwork.artist}`;
+            modalDescription.textContent = artwork.description;
+            modalLikesCount.textContent = artwork.likes;
+            
+            // 更新点赞按钮状态
+            modalLikeBtn.innerHTML = artwork.liked ? '<i class="fas fa-heart"></i>' : '<i class="far fa-heart"></i>';
+            modalLikeBtn.className = `like-btn ${artwork.liked ? 'active' : ''}`;
+            
+            // 显示模态框
+            modal.style.display = 'flex';
+            
+            // 更新导航按钮状态
+            updateNavButtons();
+        }
+
+        // 更新导航按钮状态
+        function updateNavButtons() {
+            // 总是显示导航按钮，但在边界时禁用
+            modalPrev.disabled = currentArtworkIndex <= 0;
+            modalNext.disabled = currentArtworkIndex >= artworks.length - 1;
+            
+            // 添加视觉反馈
+            modalPrev.style.opacity = currentArtworkIndex <= 0 ? '0.5' : '1';
+            modalNext.style.opacity = currentArtworkIndex >= artworks.length - 1 ? '0.5' : '1';
+        }
+
+        // 关闭模态框
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // 切换点赞状态
+        function toggleLike(artworkId, button) {
+            const artworkIndex = artworks.findIndex(a => a.id === artworkId);
+            if (artworkIndex === -1) return;
+            
+            const artwork = artworks[artworkIndex];
+            artwork.liked = !artwork.liked;
+            artwork.likes += artwork.liked ? 1 : -1;
+            
+            // 更新按钮状态
+            if (button) {
+                button.innerHTML = artwork.liked ? '<i class="fas fa-heart"></i>' : '<i class="far fa-heart"></i>';
+                button.className = `like-btn ${artwork.liked ? 'active' : ''}`;
+                const likesSpan = button.parentElement.querySelector('span');
+                if (likesSpan) {
+                    likesSpan.textContent = artwork.likes;
+                }
+            }
+            
+            // 如果模态框打开的是当前作品，更新模态框的点赞状态
+            if (currentArtworkIndex === artworkIndex) {
+                modalLikesCount.textContent = artwork.likes;
+                modalLikeBtn.innerHTML = artwork.liked ? '<i class="fas fa-heart"></i>' : '<i class="far fa-heart"></i>';
+                modalLikeBtn.className = `like-btn ${artwork.liked ? 'active' : ''}`;
+            }
+            
+            // 重新渲染画廊以更新点赞状态
+            renderGallery();
+        }
+
+        // 显示上一个作品
+        function showPrevArtwork() {
+            if (currentArtworkIndex > 0) {
+                currentArtworkIndex--;
+                const artwork = artworks[currentArtworkIndex];
+                updateModalContent(artwork);
+            }
+        }
+
+        // 显示下一个作品
+        function showNextArtwork() {
+            if (currentArtworkIndex < artworks.length - 1) {
+                currentArtworkIndex++;
+                const artwork = artworks[currentArtworkIndex];
+                updateModalContent(artwork);
+            }
+        }
+
+        // 更新模态框内容
+        function updateModalContent(artwork) {
+            modalImg.src = artwork.image;
+            modalTitle.textContent = artwork.title;
+            modalArtist.textContent = `作者: ${artwork.artist}`;
+            modalDescription.textContent = artwork.description;
+            modalLikesCount.textContent = artwork.likes;
+            
+            modalLikeBtn.innerHTML = artwork.liked ? '<i class="fas fa-heart"></i>' : '<i class="far fa-heart"></i>';
+            modalLikeBtn.className = `like-btn ${artwork.liked ? 'active' : ''}`;
+            
+            updateNavButtons();
+        }
+
+        // 初始化画廊
+        window.addEventListener('DOMContentLoaded', initGallery);
+    </script>
+</body>
+</html>
